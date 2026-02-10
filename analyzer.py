@@ -57,3 +57,19 @@ def generate_report(general, by_category):
             file.write(f"{category}\n")
             file.write(f"  Total: {stats['total']:.2f}\n")
             file.write(f"  Média: {stats['media']:.2f}\n\n")
+
+
+
+def main():
+    data = load_data()
+
+    general = analyze_values(data)
+    by_category = analyze_by_category(data)
+
+    generate_report(general, by_category)
+
+    print("✅ Relatório gerado com sucesso: relatorio.txt")
+
+
+if __name__ == "__main__":
+    main()
