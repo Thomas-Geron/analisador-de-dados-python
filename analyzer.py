@@ -37,3 +37,23 @@ def analyze_by_category(data):
         }
         for cat, vals in categories.items()
     }
+
+def generate_report(general, by_category):
+    with open(REPORT_PATH, "w", encoding="utf-8") as file:
+        file.write("RELATÓRIO DE VENDAS\n")
+        file.write("=" * 18 + "\n\n")
+
+        file.write(f"Gerado em: {datetime.now().strftime('%d/%m/%Y %H:%M')}\n\n")
+
+        file.write("ANÁLISE GERAL\n")
+        file.write(f"Total: {general['total']:.2f}\n")
+        file.write(f"Média: {general['media']:.2f}\n")
+        file.write(f"Maior venda: {general['maior']:.2f}\n")
+        file.write(f"Menor venda: {general['menor']:.2f}\n\n")
+
+        file.write("VENDAS POR CATEGORIA\n\n")
+
+        for category, stats in by_category.items():
+            file.write(f"{category}\n")
+            file.write(f"  Total: {stats['total']:.2f}\n")
+            file.write(f"  Média: {stats['media']:.2f}\n\n")
