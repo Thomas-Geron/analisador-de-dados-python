@@ -1,0 +1,18 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Generated files
+relatorio.txt
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
